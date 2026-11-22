@@ -1,0 +1,10 @@
+.meas start param 800ms
+.meas end param 1000ms
+.meas P AVG - V(Vsource)*I(V1) FROM start TO end
+.meas Pout AVG (V(Vload_A) -V(Vload_B) )*I(R1) FROM start TO end
+.meas Prms RMS-V(Vsource) *I(V1) FROM start TO end
+.meas Vrms RMS V(Vsource) FROM start TO end
+.meas Irms RMS I(V1) FROM start TO end
+.meas S param Vrms*Irms
+.meas PF param P/S
+.meas ETA param Pout/P

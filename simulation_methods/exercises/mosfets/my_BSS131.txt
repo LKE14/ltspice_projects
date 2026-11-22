@@ -1,0 +1,31 @@
+.SUBCKT BSS131 drain gate source Tj Tcase PARAMS: dVth=0 dRdson=0 dgfs=0 dC=0 Zthtype=0
+
+.PARAM Rs=0.074     Rg=10        Ls=3n        Ld=1n        Lg=3n
+.PARAM Inn=0.1      Unn=10       Rmax=14
+.PARAM act=0.28
+
+X1  d1 g s Tj K_240_a_var PARAMS: a={act} dVth={dVth} dR={dRdson} Inn={Inn} Unn={Unn} 
+                                        +Rmax={Rmax} dgfs={dgfs} Rs={Rs} dC={dC} heat=1
+
+Rg    g1     g    {Rg}   
+Lg    gate   g1   {Lg*if(dgfs==99,0,1)}
+Gs    s1     s    VALUE={V(s1,s)/(Rs*(1+(limit(V(Tj),-200,999)-25)*4m))}
+Rsa   s1     s    1Meg
+Ls    source s1   {Ls*if(dgfs==99,0,1)}
+Ld    drain  d1   {Ld*if(dgfs==99,0,1)}
+
+Rth1  Tj      t1              {624.77m+limit(Zthtype,0,1)*231.23m}
+Rth2  t1      t2              {2.85+limit(Zthtype,0,1)*1.06}
+Rth3  t2      t3              {5.96+limit(Zthtype,0,1)*781.17m}
+Rth4  t3      t4              {68.15+limit(Zthtype,0,1)*58.03}
+Rth5  t4      Tcase           {79.56+limit(Zthtype,0,1)*67.75}
+Cth1  Tj      0               10.376u
+Cth2  t1      0               17.965u
+Cth3  t2      0               180.456u
+Cth4  t3      0               374.154u
+Cth5  t4      0               4.696m
+
+
+.ENDS
+*$
+

@@ -1,0 +1,79 @@
+.SUBCKT my_II_trans_3ph 1 2 3 4 5 6 7 8 9 10 11 12
+**trafo1
+**prim1
+.param Lleak = 10u Lmp = 1000m Lms = 2.5m
+Lleakprim1 1 100 {Lleak}
+Lprim1 100 200 {Lmp}
+Rpri1 200 2 0.1
+Cpri1 1 2 20p
+**sec1
+Lleaksec1 700 7 {Lleak}
+Lsec1 700 800 {Lms}
+Rsec1 800 8 0.1
+Csec1 7 8 20p
+k1 Lprim1 Lsec1 0.999
+**trafo2
+**prim2
+Lleakprim2 3 300 {Lleak}
+Lprim2 300 400 {Lmp}
+Rpri2 400 4 0.1
+Cpri2 3 4 20p
+**sec2
+Lleaksec2 900 9 {Lleak}
+Lsec2 900 1000 {Lms}
+Rsec2 1000 10 0.1
+Csec2 9 10 20p
+k2 Lprim2 Lsec2 0.999
+**trafo3
+**prim3
+Lleakprim3 5 500 {Lleak}
+Lprim3 500 600 {Lmp}
+Rpri3 600 6 0.1
+Cpri3 5 6 20p
+**sec3
+Lleaksec3 1100 11 {Lleak}
+Lsec3 1100 1200 {Lms}
+Rsec3 1200 12 0.1
+Csec3 11 12 20p
+k3 Lprim3 Lsec3 0.999
+.ENDS
+
+.SUBCKT my_III_trans_3ph 1 2 3 4 5 6 7 8 9 10 11 12
+**trafo1
+**prim1
+.param Lleak = 100u Lmp = 1000m Lms = 5m
+Lleakprim1 1 100 {Lleak}
+Lprim1 100 200 {Lmp}
+Rpri1 200 2 0.1
+Cpri1 1 2 20p
+**sec1
+Lleaksec1 700 7 {Lleak}
+Lsec1 700 800 {Lms}
+Rsec1 800 8 0.1
+Csec1 7 8 20p
+k1 Lprim1 Lsec1 0.999
+**trafo2
+**prim2
+Lleakprim2 3 300 {Lleak}
+Lprim2 300 400 {Lmp}
+Rpri2 400 4 0.1
+Cpri2 3 4 20p
+**sec2
+Lleaksec2 900 9 {Lleak}
+Lsec2 900 1000 {Lms}
+Rsec2 1000 10 0.1
+Csec2 9 10 20p
+k2 Lprim2 Lsec2 0.999
+**trafo3
+**prim3
+Lleakprim3 5 500 {Lleak}
+Lprim3 500 600 {Lmp}
+Rpri3 600 6 0.1
+Cpri3 5 6 20p
+**sec3
+Lleaksec3 1100 11 {Lleak}
+Lsec3 1100 1200 {Lms}
+Rsec3 1200 12 0.1
+Csec3 11 12 20p
+k3 Lprim3 Lsec3 0.999
+.ENDS

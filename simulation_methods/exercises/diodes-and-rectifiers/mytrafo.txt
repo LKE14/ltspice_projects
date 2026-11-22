@@ -1,0 +1,18 @@
+* Subcircuit model of transformer
+*
+.SUBCKT my_trafo 1 2 3 4
+
+* Primary
+Lleak1		1	20	10uH
+Lpri1		20	21	1H
+Rpri1		21	2	10m
+Cpri1		1	2	20pF
+*
+* Secondary
+Lleak3		3	22	1uH
+Lsec1		22	23	0.111H
+Rsec1		23	4	10m
+Csec1		3	4	20pF
+
+K Lpri1 Lsec1 0.999
+.ENDS
