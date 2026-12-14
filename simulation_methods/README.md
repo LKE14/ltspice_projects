@@ -1,11 +1,11 @@
 # Simulation Methods
 
-The original course folders were reorganized by subject. Exercise filenames
+The original course folders are organized by subject. Exercise filenames
 such as `EX_3_1` and `Ex_10_3` retain their original course numbering.
 
 ## Exercises
 
-| Topic | Original material |
+| Topic | Exercise material |
 | --- | --- |
 | `exercises/basic-circuits` | `01_4U` |
 | `exercises/diodes-and-rectifiers` | `02_4U` |
@@ -15,9 +15,6 @@ such as `EX_3_1` and `Ex_10_3` retain their original course numbering.
 | `exercises/operational-amplifiers` | `06-07_4U`, `chapter_10`, `chapter_11` |
 | `exercises/dc-motor-control` | `08_4U` |
 | `exercises/mosfets` | `chapter_13` |
-
-Custom `.inc`, `.cir`, `.lib`, `.asy`, and model files remain next to the
-circuits that reference them, so relative LTspice paths continue to work.
 
 ## Other material
 
